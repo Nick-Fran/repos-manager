@@ -42,12 +42,18 @@ def main():
             main_branch = row["main_branch"].strip()
             repo_path = os.path.join(project_root, repo_name)
 
-            if not os.path.isdir(repo_path):
-                print(f"[SKIP] Repo folder not found: {repo_name}")
-                continue
+            if command_name == "open":
+              # Only run once with provided repo name
+              extra_args = sys.argv[2:]  # everything after "open"
+              command_module.run(repo_path, main_branch, extra_args)
+              break  # stop after opening
+            else:
+              if not os.path.isdir(repo_path):
+                  print(f"[SKIP] Repo folder not found: {repo_name}")
+                  continue
 
-            # Run the selected command
-            command_module.run(repo_path, main_branch)
+              # Run the selected command
+              command_module.run(repo_path, main_branch)
 
 if __name__ == "__main__":
     main()
