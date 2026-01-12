@@ -42,7 +42,7 @@ def main():
             main_branch = row["main_branch"].strip()
             repo_path = os.path.join(project_root, repo_name)
 
-            if command_name in ("open", "search"):
+            if command_name in ("open", "search", "scan"):
               # Only run once with provided repo name
               extra_args = sys.argv[2:]  # everything after "open"
               command_module.run(repo_path, main_branch, extra_args)
