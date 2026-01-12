@@ -36,6 +36,18 @@ python -m pip install --upgrade pip
 
 ---
 
+## First-time setup
+
+```bash
+git clone <repo>
+cd repo
+chmod +x scripts/*.sh
+./scripts/setup.sh
+./scripts/run_trivy.sh
+```
+
+---
+
 ## 📄 Dependency Management
 
 Dependencies are defined in `requirements.txt` and are generated automatically by scanning the actual imports used in the project.

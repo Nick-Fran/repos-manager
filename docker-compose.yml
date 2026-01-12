@@ -1,0 +1,4 @@
+services:
+  trivy:
+    image: aquasec/trivy:latest
+    entrypoint: ["trivy"]
