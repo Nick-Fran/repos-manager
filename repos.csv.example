@@ -1,0 +1,4 @@
+repo_name,main_branch
+repo-manager,main
+api-service,develop
+frontend-app,master
