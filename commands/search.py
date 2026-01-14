@@ -4,14 +4,14 @@ from dotenv import load_dotenv
 
 def run(repo_path, main_branch=None, extra_args=None):
     """
-    Search for a keyword/text in all repos defined in PROJECT_ROOT.
+    Search for a keyword/text in all repos defined in RM_PROJECT_ROOT.
     Usage:
         python repos_manager.py search <keyword> [-i|--ignore-case]
     """
     load_dotenv()
-    project_root = os.getenv("PROJECT_ROOT")
+    project_root = os.getenv("RM_PROJECT_ROOT")
     if not project_root:
-        print("[ERROR] PROJECT_ROOT not set in .env")
+        print("[ERROR] RM_PROJECT_ROOT not set in .env")
         return
 
     if not extra_args or len(extra_args) < 1:
@@ -41,7 +41,7 @@ def run(repo_path, main_branch=None, extra_args=None):
             if os.path.isdir(os.path.join(project_root, name))
         ]
     except FileNotFoundError:
-        print(f"[ERROR] PROJECT_ROOT path not found: {project_root}")
+        print(f"[ERROR] RM_PROJECT_ROOT path not found: {project_root}")
         return
 
     case_msg = " (case-insensitive)" if ignore_case else ""

@@ -22,12 +22,12 @@ def main():
 
     # Load env file
     load_dotenv()
-    project_root = os.getenv("PROJECT_ROOT")
+    project_root = os.getenv("RM_PROJECT_ROOT")
     if not project_root:
-        print("[ERROR] PROJECT_ROOT not set in .env")
+        print("[ERROR] RM_PROJECT_ROOT not set in .env")
         sys.exit(1)
     
-    print(f"[INFO] PROJECT_ROOT {project_root}")
+    print(f"[INFO] RM_PROJECT_ROOT {project_root}")
 
     csv_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "repos.csv")
     if not os.path.isfile(csv_path):

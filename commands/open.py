@@ -9,9 +9,9 @@ def run(repo_path, main_branch=None, extra_args=None):
     """
     load_dotenv()
     code_path = shutil.which("code")
-    project_root = os.getenv("PROJECT_ROOT")
+    project_root = os.getenv("RM_PROJECT_ROOT")
     if not project_root:
-        print("[ERROR] PROJECT_ROOT not set in .env")
+        print("[ERROR] RM_PROJECT_ROOT not set in .env")
         return
 
     if not extra_args or len(extra_args) < 1:
@@ -21,14 +21,14 @@ def run(repo_path, main_branch=None, extra_args=None):
 
     search_term = extra_args[0].lower()
 
-    # Find all repo directories under PROJECT_ROOT
+    # Find all repo directories under RM_PROJECT_ROOT
     try:
         all_repos = [
             name for name in os.listdir(project_root)
             if os.path.isdir(os.path.join(project_root, name))
         ]
     except FileNotFoundError:
-        print(f"[ERROR] PROJECT_ROOT path not found: {project_root}")
+        print(f"[ERROR] RM_PROJECT_ROOT path not found: {project_root}")
         return
 
     # Partial match

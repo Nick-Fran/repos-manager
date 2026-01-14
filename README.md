@@ -8,7 +8,7 @@ The project was originally created on **Windows** and is fully usable on **Linux
 
 ## ✨ Main Goals
 
-* Manage multiple repositories under a single `PROJECT_ROOT`
+* Manage multiple repositories under a single `RM_PROJECT_ROOT`
 * Execute common operations (search, open, scan, etc.) across many repos
 * Keep the environment reproducible and OS-agnostic
 
@@ -143,10 +143,10 @@ The project requires an environment file to be present.
 Create a `.env` file with the following variable:
 
 ```env
-PROJECT_ROOT=/path/to/repos
+RM_PROJECT_ROOT=/path/to/repos
 ```
 
-* `PROJECT_ROOT` defines the base directory where all repositories listed in `repos.csv` are located
+* `RM_PROJECT_ROOT` defines the base directory where all repositories listed in `repos.csv` are located
 * The directory must exist and the application must have read/write permissions
 
 ---

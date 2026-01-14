@@ -3,8 +3,8 @@ set -e
 
 echo "🔧 Setting up project dependencies..."
 
-PROJECT_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-cd "$PROJECT_ROOT"
+RM_PROJECT_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$RM_PROJECT_ROOT"
 
 # -------------------------
 # Docker command (with sudo fallback)

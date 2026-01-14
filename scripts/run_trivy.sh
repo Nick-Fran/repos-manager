@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -e
 
-PROJECT_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+RM_PROJECT_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
 docker compose run --rm \
-  -v "$PROJECT_ROOT:/repo" \
+  -v "$RM_PROJECT_ROOT:/repo" \
   trivy fs \
   --scanners vuln \
   --severity HIGH,CRITICAL \
